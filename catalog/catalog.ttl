@@ -1,5 +1,6 @@
 @prefix dcat:     <http://www.w3.org/ns/dcat#> .
 @prefix dct:      <http://purl.org/dc/terms/> .
+@prefix foaf:     <http://xmlns.com/foaf/0.1/> .
 @prefix odrl:     <http://www.w3.org/ns/odrl/2/> .
 @prefix ai:       <https://w3id.org/dpv/ai#> .
 @prefix tech:     <https://w3id.org/dpv/tech#> .
@@ -14,8 +15,12 @@
 d23:catalog
     a            dcat:Catalog ;
     dct:title    "D2.3 demo data space catalogue"@en ;
+    dct:description "Datasets and services of the D2.3 demo data space"@en ;
+    dct:publisher d23:catalog-operator ;
+    dcat:themeTaxonomy <http://publications.europa.eu/resource/authority/data-theme> ;
     dcat:dataset <http://localhost:3000/anna/energy/meter-readings> ,
-                 <http://localhost:3000/bob/energy/meter-readings> ;
+                 <http://localhost:3000/bob/energy/meter-readings> ,
+                 d23:ghent-low-emission-zone ;
     dcat:service <http://localhost:3000/enerco/services/forecast> .
 
 # Dataset: the resource in Anna's pod
@@ -24,6 +29,9 @@ d23:catalog
     dct:title         "Anna's monthly electricity readings"@en ;
     dct:description   "Twelve monthly readings for Anna's household"@en ;
     dct:publisher     <http://localhost:3000/anna/profile/card#me> ;
+    dct:accessRights  <http://publications.europa.eu/resource/authority/access-right/RESTRICTED> ;
+    dcat:theme        <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    dcat:keyword      "electricity"@en , "smart meter"@en ;
     dcat:distribution d23:meter-readings-turtle .
 
 d23:meter-readings-turtle
@@ -37,12 +45,41 @@ d23:meter-readings-turtle
     dct:title         "Bob's monthly electricity readings"@en ;
     dct:description   "Twelve monthly readings for Bob's household"@en ;
     dct:publisher     <http://localhost:3000/bob/profile/card#me> ;
+    dct:accessRights  <http://publications.europa.eu/resource/authority/access-right/RESTRICTED> ;
+    dcat:theme        <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    dcat:keyword      "electricity"@en , "smart meter"@en ;
     dcat:distribution d23:bob-meter-readings-turtle .
 
 d23:bob-meter-readings-turtle
     a              dcat:Distribution ;
     dcat:accessURL <http://localhost:3000/bob/energy/meter-readings> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
+
+# Open data: the City of Ghent's Low Emission Zone, as listed on
+# https://data.stad.gent/explore/assets/lage-emissie-zone-gent/
+# No policy in policies/ targets it, so the server gives it no offer.
+d23:ghent-low-emission-zone
+    a                 dcat:Dataset ;
+    dct:title         "Lage Emissie Zone Gent"@nl ;
+    dct:description   "Deze GIS laag bevat de afbakening van de Lage Emissie Zone in Gent."@nl ;
+    dct:publisher     d23:city-of-ghent ;
+    dct:accessRights  <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcat:theme        <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    dcat:keyword      "Wegen"@nl ;
+    dcat:landingPage  <https://data.stad.gent/explore/assets/lage-emissie-zone-gent/> ;
+    dcat:distribution d23:ghent-low-emission-zone-distribution .
+
+d23:ghent-low-emission-zone-distribution
+    a              dcat:Distribution ;
+    dcat:accessURL <https://data.stad.gent/explore/assets/lage-emissie-zone-gent/> ;
+    dct:license    <https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik> .
+
+# Publishers: DCAT-AP requires a name for each agent
+d23:catalog-operator a foaf:Agent ; foaf:name "D2.3 demo catalogue operator"@en .
+d23:city-of-ghent a foaf:Agent ; foaf:name "City of Ghent"@en .
+<http://localhost:3000/anna/profile/card#me> a foaf:Agent ; foaf:name "Anna" .
+<http://localhost:3000/bob/profile/card#me> a foaf:Agent ; foaf:name "Bob" .
+<http://localhost:3000/enerco/profile/card#me> a foaf:Agent ; foaf:name "EnerCo" .
 
 # Data service: EnerCo's AI forecast. Each household reads its own forecast in the
 # endpoint container, for example .../forecast/anna.
@@ -52,6 +89,9 @@ d23:bob-meter-readings-turtle
     dct:description       "AI service that forecasts a household's electricity use for the next twelve months from its twelve monthly readings. The method, a least-squares fit of mean level plus one yearly sine and cosine, stands in for an AI system"@en ;
     dct:publisher         <http://localhost:3000/enerco/profile/card#me> ;
     tech:hasProvider      <http://localhost:3000/enerco/profile/card#me> ;
+    dct:accessRights      <http://publications.europa.eu/resource/authority/access-right/RESTRICTED> ;
+    dcat:theme            <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    dcat:keyword          "electricity"@en , "forecast"@en ;
     ai:hasTechnique       ai:StatisticalTechnique ;
     tech:hasIntendedUse   d23:forecast-intended-purpose ;
     eu-aiact:hasRiskLevel eu-aiact:RiskLevelTransparencyRequired ;
