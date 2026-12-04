@@ -5,6 +5,19 @@ EnerCo's AI forecast as a DCAT data service, each with an ODRL offer, so a parti
 find them. The server builds each offer from the rules in `policies/` on every request. The
 offers only inform.
 
+## Fields
+
+DCAT-AP 3.0 makes these mandatory: title, description and publisher for the catalogue; title
+and description for a dataset; title and endpoint URL for a data service; access URL for a
+distribution; name for an agent.
+
+The D2.3 convention is that each dataset and data service also has a description, publisher,
+access rights, theme and keywords. A licence goes on the distribution where one applies.
+The readings have none: their terms are in the ODRL offer.
+
+The City of Ghent entry, Lage Emissie Zone Gent, is open data under the Model License Free
+Reuse. It has no policy, so it gets no offer.
+
 ## Run it
 
 From the repository root:
@@ -25,7 +38,7 @@ Options:
 
 ## Notes
 
-- Each listed dataset or data service gets one offer with every rule in `policies/*.ttl`
+- Each listed dataset or data service that a rule targets gets one offer with every rule in `policies/*.ttl`
   that targets it, except the owner's own access. Each rule points to its source with
   `prov:wasDerivedFrom`.
 - Offer rules carry no `odrl:target`, since `odrl:hasPolicy` makes the dataset the target.
