@@ -9,6 +9,8 @@
 
 This document maps relevant EU regulations to specific obligations. We then derive technical requirements that the D2.3 prototype must address. It addresses what the EU provisions require when personal data flows from a personal data vault into a data space.
 
+We screened each regulation in scope for provisions that apply when personal data flows from a pod into a data space, kept those that place a duty on a party in the scenario, and listed the rest under Out of scope.
+
 ## Scope
 
 ### In scope
@@ -75,27 +77,30 @@ BE: on D2, under 'What must be documented', should be:
 
 ## Mapping to Existing Implementations
 
-*Statuses of the G, D and DA rows date from the design phase and are still to be checked against the code.*
+This mapping was checked by running the demo (4 December 2026; npm run story), and checking the requirements against the story output, Anna's log page and the files in `policies/` and `catalog/`.
 
-| Requirement                  | Already implemented? | Where?                                                       | Gap?                                                   |
-|------------------------------|----------------------|--------------------------------------------------------------|--------------------------------------------------------|
-| G1 (Lawful basis)            | Unsure               | Legal basis constraint                                       | To test                                                |
-| G2 (Purpose)                 | Yes                  | `dpv:Purpose` constraint                                     | Multiple purposes currently pass (see D2)              |
-| G3 (Consent)                 | Partly               | Withdrawal removes the owner's policy (story step 8)         | Tokens issued before withdrawal last up to 5 minutes   |
-| G4 (Time limits)             | Yes                  | `odrl:dateTime` constraint                                   | None known                                             |
-| G5 (Information provision)   | TBD                  | TBD                                                          | TBD                                                    |
-| G7 (By design)               | Yes                  | Default-deny decision strategy                               | None known                                             |
-| G8 (Breach notification)     | No                   | Access log                                                   | No notification flow                                   |
-| D1 (Data altruism)           | Unclear              | Party or verifiable credential                               | Mechanism to be tested                                 |
-| D2 (Altruism purpose lock)   | Partly               | `dpv:Purpose` constraint                                     | Multiple purposes pass; exact match is a design choice |
-| D3 (Altruism notice)         | Partly               | Purpose in Anna's policy; rule text on her page              | No notice from the City before its first read          |
-| DA1 (IoT access)             | TBD                  | TBD                                                          | TBD                                                    |
-| DA2 (User-initiated sharing) | Yes                  | Anna's policy P2; story step 5                               | None known                                             |
-| DA3 (Use restrictions)       | Yes                  | Prohibition rules; prohibition-overrides-permission strategy | None known                                             |
-| AI1 (Roles)                  | Yes                  | `tech:hasProvider` in catalogue; `requester`, `owner` in log | Only Anna has a forecast so far                        |
-| AI2 (AI system)              | Yes                  | `ai:AISystem`, `ai:hasTechnique` in catalogue                | None known                                             |
-| AI3 (Intended purpose)       | Yes                  | Purpose constraint in Anna's forecast agreement              | None known                                             |
-| AI4 (Credit-checking ban)    | Yes                  | One prohibition per credit term, in its own policy           | Each new forecast must be added to the ban             |
-| AI5 (Logging)                | Yes                  | Hash-chained log; `informedBy` links forecast and input      | Records access, not the model's internal steps         |
-| AI6 (AI disclosure)          | Yes                  | Catalogue type `ai:AISystem`; forecast `prov:wasGeneratedBy` | None known                                             |
-| AI7 (AI literacy)            | No                   | None                                                         | Organisational duty, nothing to build                  |
+| Requirement                  | Met?                 | Where?                                                          | Gap?                                                      |
+|------------------------------|----------------------|-----------------------------------------------------------------|-----------------------------------------------------------|
+| G1 (Lawful basis)            | No                   | Consent only represented by p1 existing and being removed       | No policy has a legal basis constraint, no engine check   |
+| G2 (Purpose)                 | Partly               | `odrl:purpose` constraints in p1, p2, p6, p8; step 4            | Multiple purposes currently pass (step 6, p8; see D2)     |
+| G3 (Consent)                 | Partly               | Withdrawal removes the owner's policy (story step 8)            | Tokens issued before withdrawal last up to 5 minutes      |
+| G4 (Time limits)             | Partly               | `odrl:dateTime` constraints in p1, p2, p6                       | Expiry not tested; limits access, not retention           |
+| G5 (Information provision)   | Partly               | Requester and purpose recorded in the log (step 9)              | No record that Anna was informed, no notice sent          |
+| G7 (By design)               | Yes                  | Default-deny, refusals with no rule (steps 6, 7, 8)             | None known                                                |
+| G8 (Breach notification)     | No                   | Log shows who read what and when (step 9)                       | No notification flow                                      |
+| D1 (Data altruism)           | Partly               | `odrl:assignee` (Party); altruistic vs. commercial (p1, p2, p3) | No Art. 25 consent form; credential/status unchecked      |
+| D2 (Altruism purpose lock)   | Partly               | `odrl:purpose` constraint (step 4); purpose logged (step 9)     | Extra purposes pass; exact match as design choice (rigid) |
+| D3 (Altruism notice)         | No                   | Purpose only written in Anna's policy p1                        | No notice from the City before its first read             |
+| DA1 (IoT access)             | Partly               | Readings stored in Anna's pod (step 1)                          | Synthetic scenario; no data obtained from a device        |
+| DA2 (User-initiated sharing) | Yes                  | Anna's policy p2 (step 1); EnerCo served for advice (step 5)    | Data holder's own Art. 5 duty not modelled                |
+| DA3 (Use restrictions)       | Yes                  | Prohibition rules; prohibition-overrides-permission strategy    | No ban on developing competing products                   |
+| DA4 (Compensation)           | Out of scope         | -                                                               | -                                                         |
+| AI1 (Roles)                  | Yes                  | `tech:hasProvider` in catalogue; `requester`, `owner` in log    | Only Anna has a forecast (step 6)                         |
+| AI2 (AI system)              | Yes                  | `ai:AISystem`, `ai:hasTechnique` in the catalogue               | None known                                                |
+| AI3 (Intended purpose)       | Yes                  | p8 allows advice only in forecast agreement                     | None known                                                |
+| AI4 (Credit-checking ban)    | Yes                  | Prohibition in its own policy, `odrl:isAnyOf`                   | Each new forecast must be added to the ban                |
+| AI5 (Logging)                | Yes                  | Hash-chained log, 62 records intact (step 9)                    | Optional; records access, not the model's internal steps  |
+| AI6 (AI disclosure)          | Yes                  | Catalogue type `ai:AISystem`; forecast `prov:wasGeneratedBy`    | None known                                                |
+| AI7 (AI literacy)            | No                   | None                                                            | Organisational duty, nothing to build                     |
+
+
