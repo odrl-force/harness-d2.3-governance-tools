@@ -74,13 +74,22 @@ npm run story      # the demo; Anna's page is at http://localhost:5100/
 
 ## Components used
 
-| Component                | Role                                              | Maintainer | Repository                                                                                         |
-| ------------------------ | ------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------- |
-| Community Solid Server   | the pod                                           | IDLab      | https://github.com/CommunitySolidServer/CommunitySolidServer                                       |
-| UMA authorisation server | holds the policies, decides, issues tokens        | IDLab      | https://github.com/SolidLabResearch/user-managed-access/blob/main/documentation/getting-started.md |
-| ODRL evaluator           | evaluates requests against ODRL policies          | IDLab      | https://w3id.org/force/evaluator                                                                   |
-| ODRL validator           | checks that a policy is well-formed               | IDLab      | https://w3id.org/force/validator                                                                   |
-| LOAMA                    | for writing and managing policies with Solid pods | IDLab      | https://github.com/SolidLabResearch/loama/tree/feat/odrl                                           |
+| Component                | Role                                                                                                   | Maintainer | Repository                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ | ---------- | -------------------------------------------------------------------------------------------------- |
+| Community Solid Server   | the pod                                                                                                | IDLab      | https://github.com/CommunitySolidServer/CommunitySolidServer                                       |
+| UMA authorisation server | holds the policies, decides, issues tokens                                                             | IDLab      | https://github.com/SolidLabResearch/user-managed-access/blob/main/documentation/getting-started.md |
+| ODRL evaluator 0.6.0     | decides in UMA when a request has no purpose or more than one; finds the deciding rule for Anna's page | IDLab      | https://w3id.org/force/evaluator                                                                   |
+
+UMA decides most requests with its own checker for single values. It hands a request to the
+ODRL evaluator when a matching rule has a constraint and the request gives no value for it, or
+more than one. In a story run that is each first request before the client sends its claims,
+the City's request without a purpose (step 4) and Anna's two forecast requests with two
+purposes (step 6, including #42).
+
+Related tools, not run in the demo: the [ODRL validator](https://w3id.org/force/validator),
+which checks that a policy is well-formed, and
+[LOAMA](https://github.com/SolidLabResearch/loama/tree/feat/odrl), a web app for writing and
+managing ODRL policies on UMA.
 
 ## Components created for D2.3
 
