@@ -62,7 +62,7 @@ d23:ghent-low-emission-zone
     a                 dcat:Dataset ;
     dct:title         "Lage Emissie Zone Gent"@nl ;
     dct:description   "Deze GIS laag bevat de afbakening van de Lage Emissie Zone in Gent."@nl ;
-    dct:publisher     d23:city-of-ghent ;
+    dct:publisher     <http://localhost:3000/ghent/profile/card#me> ;
     dct:accessRights  <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
     dcat:theme        <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
     dcat:keyword      "Wegen"@nl ;
@@ -72,11 +72,16 @@ d23:ghent-low-emission-zone
 d23:ghent-low-emission-zone-distribution
     a              dcat:Distribution ;
     dcat:accessURL <https://data.stad.gent/explore/assets/lage-emissie-zone-gent/> ;
-    dct:license    <https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik> .
+    dct:license    <https://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/v1.0> ;
+    dct:rights     d23:ghent-attribution .
+
+d23:ghent-attribution
+    a               dct:RightsStatement ;
+    dct:description "Free reuse for any purpose. Name the City of Ghent as the source"@en .
 
 # Publishers: DCAT-AP requires a name for each agent
 d23:catalog-operator a foaf:Agent ; foaf:name "D2.3 demo catalogue operator"@en .
-d23:city-of-ghent a foaf:Agent ; foaf:name "City of Ghent"@en .
+<http://localhost:3000/ghent/profile/card#me> a foaf:Agent ; foaf:name "City of Ghent"@en .
 <http://localhost:3000/anna/profile/card#me> a foaf:Agent ; foaf:name "Anna" .
 <http://localhost:3000/bob/profile/card#me> a foaf:Agent ; foaf:name "Bob" .
 <http://localhost:3000/enerco/profile/card#me> a foaf:Agent ; foaf:name "EnerCo" .
