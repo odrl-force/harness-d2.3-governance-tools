@@ -95,7 +95,7 @@ BE: on D2, under 'What must be documented', should be:
 | AI1 (Roles)                  | Yes                  | `tech:hasProvider` in catalogue; `requester`, `owner` in log | Only Anna has a forecast so far                        |
 | AI2 (AI system)              | Yes                  | `ai:AISystem`, `ai:hasTechnique` in catalogue                | None known                                             |
 | AI3 (Intended purpose)       | Yes                  | Purpose constraint in Anna's forecast agreement              | None known                                             |
-| AI4 (Credit-checking ban)    | Yes                  | Prohibition in its own policy, `odrl:isAnyOf`                | Each new forecast must be added to the ban             |
+| AI4 (Credit-checking ban)    | Yes                  | One prohibition per credit term, in its own policy           | Each new forecast must be added to the ban             |
 | AI5 (Logging)                | Yes                  | Hash-chained log; `informedBy` links forecast and input      | Records access, not the model's internal steps         |
 | AI6 (AI disclosure)          | Yes                  | Catalogue type `ai:AISystem`; forecast `prov:wasGeneratedBy` | None known                                             |
 | AI7 (AI literacy)            | No                   | None                                                         | Organisational duty, nothing to build                  |
