@@ -15,8 +15,9 @@ The D2.3 convention is that each dataset and data service also has a description
 access rights, theme and keywords. A licence goes on the distribution where one applies.
 The readings have none: their terms are in the ODRL offer.
 
-The City of Ghent entry, Lage Emissie Zone Gent, is open data under the Model License Free
-Reuse. It has no policy, so it gets no offer.
+The City of Ghent entry, Lage Emissie Zone Gent, is open data under the Flemish model licence
+for free reuse (Modellicentie Gratis Hergebruik v1.0), which asks reusers to name the source.
+The listing says so with `dct:license` and `dct:rights`. It has no policy, so it gets no offer.
 
 ## Run it
 
@@ -38,9 +39,9 @@ Options:
 
 ## Notes
 
-- Each listed dataset or data service that a rule targets gets one offer with every rule in `policies/*.ttl`
-  that targets it, except the owner's own access. Each rule points to its source with
-  `prov:wasDerivedFrom`.
+- Each listed dataset or data service that a rule targets gets one offer with every rule in
+  `policies/*.ttl` that targets it, except the owner's own access. Each rule points to its
+  source with `prov:wasDerivedFrom`.
 - Offer rules carry no `odrl:target`, since `odrl:hasPolicy` makes the dataset the target.
 - The server reads the policy files. A rule changed only in UMA, such as a withdrawn
   consent, reaches the catalogue once the file changes too.
