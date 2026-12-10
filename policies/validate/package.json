@@ -1,0 +1,10 @@
+{
+  "name": "d23-policy-validation",
+  "private": true,
+  "type": "module",
+  "description": "Checks the D2.3 policies with the ODRL validator. Kept apart from the main install: the validator brings about 1 GB of dependencies.",
+  "license": "MIT",
+  "dependencies": {
+    "odrl-validator": "0.2.0"
+  }
+}

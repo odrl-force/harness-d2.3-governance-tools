@@ -1,18 +1,33 @@
-# Types for the parties and data named in the policies. 
+# Types for the parties and resources named in the policies. The authorisation server does
+# not read this file; npm run validate adds it to each policy so the ODRL validator knows
+# what each name is.
 
 @prefix odrl: <http://www.w3.org/ns/odrl/2/> .
 
-# Parties involved
+# Parties
 <http://localhost:3000/anna/profile/card#me>   a odrl:Party .
+<http://localhost:3000/bob/profile/card#me>    a odrl:Party .
 <http://localhost:3000/ghent/profile/card#me>  a odrl:Party .
 <http://localhost:3000/enerco/profile/card#me> a odrl:Party .
 <http://localhost:3000/other/profile/card#me>  a odrl:Party .
 
-# Assets: Anna's pod, her energy folder and the meter readings
-<http://localhost:3000/anna/>                  a odrl:Asset .
-<http://localhost:3000/anna/energy/>           a odrl:Asset .
+# Anna's pod, her energy folder and her meter readings
+<http://localhost:3000/anna/>                      a odrl:Asset .
+<http://localhost:3000/anna/energy/>               a odrl:Asset .
 <http://localhost:3000/anna/energy/meter-readings> a odrl:Asset .
 
-# Used by P0.
-# defined in https://w3c.github.io/odrl/community-vocab/
+# Bob's pod, his energy folder and his meter readings
+<http://localhost:3000/bob/>                      a odrl:Asset .
+<http://localhost:3000/bob/energy/>               a odrl:Asset .
+<http://localhost:3000/bob/energy/meter-readings> a odrl:Asset .
+
+# EnerCo's pod, its forecast service and the forecast of Anna's household
+<http://localhost:3000/enerco/>                        a odrl:Asset .
+<http://localhost:3000/enerco/services/>               a odrl:Asset .
+<http://localhost:3000/enerco/services/forecast>       a odrl:Asset .
+<http://localhost:3000/enerco/services/forecast/>      a odrl:Asset .
+<http://localhost:3000/enerco/services/forecast/anna>  a odrl:Asset .
+
+# UMA needs odrl:create for adding resources to a pod. It is not in the ODRL 2.2 vocabulary;
+# it is defined in the ODRL community vocabulary, https://w3c.github.io/odrl/community-vocab/
 odrl:create a odrl:Action .

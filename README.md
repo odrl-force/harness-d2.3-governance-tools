@@ -71,6 +71,13 @@ Then, in a second terminal:
 npm run story      # the demo; Anna's page is at http://localhost:5100/
 ```
 
+To check the policies with the ODRL validator (needs no servers; the first run downloads about
+125 MB into `policies/validate/`):
+
+```bash
+npm run validate
+```
+
 
 ## Components used
 
@@ -79,6 +86,7 @@ npm run story      # the demo; Anna's page is at http://localhost:5100/
 | Community Solid Server   | the pod                                                                                                | IDLab      | https://github.com/CommunitySolidServer/CommunitySolidServer                                       |
 | UMA authorisation server | holds the policies, decides, issues tokens                                                             | IDLab      | https://github.com/SolidLabResearch/user-managed-access/blob/main/documentation/getting-started.md |
 | ODRL evaluator 0.6.0     | decides in UMA when a request has no purpose or more than one; finds the deciding rule for Anna's page | IDLab      | https://w3id.org/force/evaluator                                                                   |
+| ODRL validator 0.2.0     | checks that every policy is valid ODRL and finds conflicting rules (`npm run validate`)                | IDLab      | https://w3id.org/force/validator                                                                   |
 
 UMA decides most requests with its own checker for single values. It hands a request to the
 ODRL evaluator when a matching rule has a constraint and the request gives no value for it, or
@@ -86,10 +94,8 @@ more than one. In a story run that is each first request before the client sends
 the City's request without a purpose (step 4) and Anna's two forecast requests with two
 purposes (step 6, including #42).
 
-Related tools, not run in the demo: the [ODRL validator](https://w3id.org/force/validator),
-which checks that a policy is well-formed, and
-[LOAMA](https://github.com/SolidLabResearch/loama/tree/feat/odrl), a web app for writing and
-managing ODRL policies on UMA.
+Related tool, not run in the demo: [LOAMA](https://github.com/SolidLabResearch/loama/tree/feat/odrl),
+a web app for writing and managing ODRL policies on UMA.
 
 ## Components created for D2.3
 
