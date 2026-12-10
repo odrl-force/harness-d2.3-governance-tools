@@ -11,5 +11,5 @@
     "skipLibCheck": true
   },
   "include": ["**/*.ts", "**/*.mts"],
-  "exclude": ["node_modules", "external"]
+  "exclude": ["node_modules", "external", "policies/validate"]
 }

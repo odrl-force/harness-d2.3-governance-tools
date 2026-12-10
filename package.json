@@ -12,7 +12,8 @@
   "scripts": {
     "typecheck": "tsc",
     "start": "node stack/start.mts",
-    "story": "node client/story.mts"
+    "story": "node client/story.mts",
+    "validate": "npm install --prefix policies/validate --no-audit --no-fund --silent && node policies/validate/validate.mts"
   },
   "repository": {
     "type": "git",
