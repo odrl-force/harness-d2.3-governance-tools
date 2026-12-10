@@ -92,7 +92,8 @@ UMA decides most requests with its own checker for single values. It hands a req
 ODRL evaluator when a matching rule has a constraint and the request gives no value for it, or
 more than one. In a story run that is each first request before the client sends its claims,
 the City's request without a purpose (step 4) and Anna's two forecast requests with two
-purposes (step 6, including #42).
+purposes (step 6, including #42). UMA's own checker reads only the first value of a
+constraint, so each ban names one purpose per rule (see [policies](./policies/)).
 
 Related tool, not run in the demo: [LOAMA](https://github.com/SolidLabResearch/loama/tree/feat/odrl),
 a web app for writing and managing ODRL policies on UMA.

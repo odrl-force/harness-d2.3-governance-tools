@@ -29,3 +29,10 @@ dependencies the demo does not need.
 `shared/parties-and-assets.ttl` types every party and resource the policies name, and declares
 `odrl:create`, which UMA needs for adding resources to a pod but which ODRL 2.2 does not list.
 Only the validation reads it.
+
+## Notes
+
+- A ban on several purposes has one prohibition per purpose, each with `odrl:eq` (P3, P4b).
+  UMA's own checker reads only the first value of a constraint, so one `odrl:isAnyOf` with
+  several values would ban only the first. A list (`( ... )`) is read whole by that checker
+  but not by the ODRL evaluator 0.6.0.
