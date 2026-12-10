@@ -90,7 +90,7 @@ BE: on D2, under 'What must be documented', should be:
 | D2 (Altruism purpose lock)   | Partly               | `dpv:Purpose` constraint                                     | Multiple purposes pass; exact match is a design choice |
 | D3 (Altruism notice)         | Partly               | Purpose in Anna's policy; rule text on her page              | No notice from the City before its first read          |
 | DA1 (IoT access)             | TBD                  | TBD                                                          | TBD                                                    |
-| DA2 (User-initiated sharing) | Yes                  | Policy authorship (LOAMA)                                    | None known                                             |
+| DA2 (User-initiated sharing) | Yes                  | Anna's policy P2; story step 5                               | None known                                             |
 | DA3 (Use restrictions)       | Yes                  | Prohibition rules; prohibition-overrides-permission strategy | None known                                             |
 | AI1 (Roles)                  | Yes                  | `tech:hasProvider` in catalogue; `requester`, `owner` in log | Only Anna has a forecast so far                        |
 | AI2 (AI system)              | Yes                  | `ai:AISystem`, `ai:hasTechnique` in catalogue                | None known                                             |
