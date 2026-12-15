@@ -3,7 +3,7 @@
 # of its own household only (P8 is Anna's agreement). The ban on credit checking is in
 # P4b: a prohibition in this policy would make UMA refuse every mixed-purpose request.
 #
-# Requirements: AI3 intended purpose (AI Act Art. 6.2), AI6 AI disclosure.
+# Requirements: AI3 intended purpose (AI Act Art. 6.2).
 #
 # An offer for the catalogue only: the run script does not post it to UMA.
 
@@ -19,7 +19,7 @@ d23:policy-p4-ai-service-enerco
     odrl:uid        d23:policy-p4-ai-service-enerco ;
     dct:title       "EnerCo's forecast service may be used for advice on a household's own energy use"@en ;
     dct:references  <http://data.europa.eu/eli/reg/2024/1689/oj> ;   # AI Act
-    dct:requires    req:AI3 , req:AI6 ;
+    dct:requires    req:AI3 ;
     odrl:permission d23:p4-permission .
 
 # Permission: anyone may use the service (odrl:read: a call is a GET on its address)

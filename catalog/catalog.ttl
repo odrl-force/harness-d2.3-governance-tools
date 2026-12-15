@@ -99,7 +99,7 @@ d23:catalog-operator a foaf:Agent ; foaf:name "D2.3 demo catalogue operator"@en 
     dcat:keyword          "electricity"@en , "forecast"@en ;
     ai:hasTechnique       ai:StatisticalTechnique ;
     tech:hasIntendedUse   d23:forecast-intended-purpose ;
-    eu-aiact:hasRiskLevel eu-aiact:RiskLevelTransparencyRequired ;
+    eu-aiact:hasRiskLevel eu-aiact:RiskLevelNotHigh ;
     dcat:endpointURL      <http://localhost:3000/enerco/services/forecast/> .
 
 # Intended purpose (AI Act Art. 3.12): advice on the household's own energy use
