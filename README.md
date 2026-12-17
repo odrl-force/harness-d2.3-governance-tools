@@ -1,6 +1,6 @@
 # HARNESS: Deliverable D2.3 - Tools for Governance of Data and AI Services
 
-Work in progress. First release (v0.1.0) planned for 27 November 2026.
+Work in progress. First release (v0.1.0) planned for the end of December 2026.
 
 ## What this does
 
@@ -42,16 +42,18 @@ flowchart LR
 
 ## Status
 
-| Part                             | State                        | Where                           |
-| -------------------------------- | ---------------------------- | ------------------------------- |
-| Legal requirements               | draft                        | [requirements](./requirements/) |
-| Synthetic meter data             | done                         | [demo](./demo/)                 |
-| Logging component                | draft                        | [logging](./logging/)           |
-| Pod and authorisation server     | runs from a pinned submodule | [stack](./stack/)               |
-| Catalogue                        | draft                        | [catalog](./catalog/)           |
-| Client and start script          | draft                        | [client](./client/)             |
-| Policies and test cases          | draft                        | [policies](./policies/)         |
-| Setup guide, screencast, release | planned (by 27 November)     |                                 |
+| Part                                      | State                                   | Where                                  |
+| ----------------------------------------- | --------------------------------------- | -------------------------------------- |
+| Legal requirements                        | checked against the demo                | [requirements](./requirements/)        |
+| Synthetic meter data                      | done                                    | [demo](./demo/)                        |
+| Logging component                         | runs                                    | [logging](./logging/)                  |
+| Pod and authorisation server              | runs from a pinned submodule            | [stack](./stack/)                      |
+| Catalogue                                 | runs                                    | [catalog](./catalog/)                  |
+| Client, forecast service and start script | runs                                    | [client](./client/), [stack](./stack/) |
+| Policies                                  | enforced; checked by `npm run validate` | [policies](./policies/)                |
+| Setup guide                               | done                                    | [Quick start](#quick-start)            |
+| Screencast                                | script written; recording in December   |                                        |
+| Release with Zenodo DOI                   | planned for the end of December         |                                        |
 
 
 ## Quick start
@@ -100,12 +102,14 @@ a web app for writing and managing ODRL policies on UMA.
 
 ## Components created for D2.3
 
-| Component    | Role                                                         | Folder     |
-| ------------ | ------------------------------------------------------------ | ---------- |
-| Logging      | hash-chained event log and Anna's page                       | `logging/` |
-| Catalogue    | DCAT catalogue with ODRL offers                              | `catalog/` |
-| Client       | plays the demo story and names the rule behind each decision | `client/`  |
-| Start script | starts the pod, UMA, catalogue and logging with one command  | `stack/`   |
+| Component        | Role                                                         | Folder               |
+| ---------------- | ------------------------------------------------------------ | -------------------- |
+| Logging          | hash-chained event log and Anna's page                       | `logging/`           |
+| Catalogue        | DCAT catalogue with ODRL offers                              | `catalog/`           |
+| Client           | plays the demo story and names the rule behind each decision | `client/`            |
+| Forecast service | EnerCo's AI forecast, written to EnerCo's pod                | `client/`            |
+| Policy check     | runs the ODRL validator on every policy                      | `policies/validate/` |
+| Start script     | starts the pod, UMA, catalogue and logging with one command  | `stack/`             |
 
 
 ## Use case
