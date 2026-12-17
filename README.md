@@ -145,7 +145,6 @@ Utility data in a smart city. Anna's monthly electricity readings sit in her pod
 | Célestine Lecat         | UNIBO            | Legal requirements                 |
 | Fabian Linde            | UPM              | Fresh-clone testing                |
 | Sheyla Leyva-Sánchez    | UPM              | Client                             |
-| Victoria Wiegand        | ADAPT-TCD        | Deliverable text                   |
 
 
 ## Acknowledgements
