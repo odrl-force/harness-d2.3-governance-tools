@@ -52,6 +52,7 @@ flowchart LR
 | Client, forecast service and start script | runs                                    | [client](./client/), [stack](./stack/) |
 | Policies                                  | enforced; checked by `npm run validate` | [policies](./policies/)                |
 | Setup guide                               | done                                    | [Quick start](#quick-start)            |
+| Rulebook                                  | written; partly enforced                | [governance](./governance/rulebook.md) |
 | Screencast                                | script written; recording in December   |                                        |
 | Release with Zenodo DOI                   | planned for the end of December         |                                        |
 
@@ -131,6 +132,9 @@ Utility data in a smart city. Anna's monthly electricity readings sit in her pod
 - **A research study.** It reads both offers, then asks for both households' readings for
   scientific research. Anna's rules refuse it and Bob's allow it: the catalogue informs and
   the authorisation server decides.
+
+The rules every participant agrees to, and how far the demo enforces each, are in the
+[rulebook](./governance/rulebook.md).
 
 ## Related work
 
