@@ -53,13 +53,13 @@ flowchart LR
 | Policies                                  | enforced; checked by `npm run validate` | [policies](./policies/)                |
 | Setup guide                               | done                                    | [Quick start](#quick-start)            |
 | Rulebook                                  | written; partly enforced                | [governance](./governance/rulebook.md) |
-| Screencast                                | script written; recording in December   |                                        |
+| Screencast                                | recorded; 7 minutes                     | [video](./demo/Screencast.mp4)         |                                        |
 | Release with Zenodo DOI                   | planned for the end of December         |                                        |
 
 
 ## Quick start
 
-Needs Linux or WSL, Git and Node.js 24.
+Tested on Linux (Ubuntu, also under WSL on Windows) and on macOS (Sonoma 14.8, Intel) with Git and Node.js 24. Native Windows is not supported yet.
 
 ```bash
 git clone --recurse-submodules https://github.com/odrl-force/harness-d2.3-governance-tools.git
