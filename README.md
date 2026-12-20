@@ -53,7 +53,7 @@ flowchart LR
 | Policies                                  | enforced; checked by `npm run validate` | [policies](./policies/)                |
 | Setup guide                               | done                                    | [Quick start](#quick-start)            |
 | Rulebook                                  | written; partly enforced                | [governance](./governance/rulebook.md) |
-| Screencast                                | recorded; 7 minutes                     | [video](./demo/Screencast.mp4)         |                                        |
+| Screencast                                | recorded; 7 minutes                     | [video](./demo/Screencast.mp4)         |
 | Release with Zenodo DOI                   | planned for the end of December         |                                        |
 
 
