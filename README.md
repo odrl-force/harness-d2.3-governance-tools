@@ -1,6 +1,4 @@
-# HARNESS: Deliverable D2.3 - Tools for Governance of Data and AI Services
-
-Work in progress. First release (v0.1.0) planned for the end of December 2026.
+# HARNESS: Deliverable D2.3 - Tools for Data Governance
 
 ## What this does
 
